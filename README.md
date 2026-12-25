@@ -72,7 +72,7 @@ Update a manifest from a freshly sealed local release ZIP (verifies internal `ex
 
 <div dir="rtl" align="right">
 
-يوفر هذا المستودع حزم [Scoop](https://scoop.sh/) (مدير حزم سطر الأوامر لنظام Windows) الرسمية لأدوات سطح المكتب المحمولة المكتوبة بلغة **Rust** (`ClipAegis`، و`BuildReap`، و`AegisFiles`) مع تحقق تلقائي من بصمة `SHA-256` وحفظ دائم لبيانات المستخدم داخل مجلد `data\` عند التحديث.
+يوفر هذا المستودع حزم [Scoop](https://scoop.sh/) (مدير حزم سطر الأوامر لنظام Windows) الرسمية لأدوات سطح المكتب المحمولة المكتوبة بلغة **Rust** (`ClipAegis`، و`BuildReap`، و`AegisFiles`) مع تحقق تلقائي من بصمة `SHA-256` وحفظ دائم لبيانات المستخدم داخل مجلد <code dir="ltr">data\</code> عند التحديث.
 
 - **إضافة المستودع وتثبيت الأدوات الثلاث بأمرين فقط:**
 
@@ -85,7 +85,7 @@ scoop install clipaegis buildreap aegisfiles
 
 <div dir="rtl" align="right">
 
-- **تحديث جميع الأدوات لاحقًا مع الحفاظ على الإعدادات والمحفظة وسجلات التعافي داخل `data\`:**
+- **تحديث جميع الأدوات لاحقًا مع الحفاظ على الإعدادات والمحفظة وسجلات التعافي داخل <code dir="ltr">data\</code>:**
 
 </div>
 

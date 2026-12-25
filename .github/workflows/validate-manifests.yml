@@ -30,10 +30,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Validate manifest schema and consistency
+      - name: Validate manifests & adversarial script tests (PowerShell 7+)
         shell: pwsh
         run: |
           ./scripts/Validate-Manifests.ps1
+          ./scripts/Test-ScoopScripts.ps1
+
+      - name: Validate manifests & adversarial script tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          ./scripts/Validate-Manifests.ps1
+          ./scripts/Test-ScoopScripts.ps1
 
       - name: Verify live GitHub Release ZIPs, SHA-256 hashes, and extract_dir
         if: ${{ github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.verify_remote_urls) }}
