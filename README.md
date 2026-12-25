@@ -1,7 +1,7 @@
 # Official Scoop Bucket — `@byahmadammar`
 
 [![Validate Scoop Manifests](https://github.com/byahmadammar/scoop-bucket/actions/workflows/validate-manifests.yml/badge.svg)](https://github.com/byahmadammar/scoop-bucket/actions/workflows/validate-manifests.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-334155?style=flat-square&labelColor=0F1623)](https://opensource.org/licenses/MIT)
 
 Official [Scoop](https://scoop.sh/) bucket for portable, zero-telemetry Windows developer and systems tools written in Rust by [Ahmed Ammar (`@byahmadammar`)](https://github.com/byahmadammar).
 
@@ -33,7 +33,7 @@ scoop install aegisfiles
 
 | Package | Version | License | Binary / Shim | Pinned ZIP `SHA-256` | Summary |
 | --- | :---: | :---: | --- | --- | --- |
-| [**`clipaegis`**](https://github.com/byahmadammar/clipaegis) | `1.1.0` | MIT | `clipaegis.exe` (+ `ClipAegis` Start Menu) | `743bf4fe...e47b61d` | Zero-cloud `DPAPI + AES-256-GCM` clipboard vault, 65-rule Secret Firewall with live Secret Blocked alert & Password-Manager Exclusion Manager, Smart Paste (`Ctrl+Shift+R`), offline WinRT OCR, `<10 ms` armed Panic Wipe, `Alt+V` Quick-Paste HUD, EN/AR RTL GPU GUI, and 0-leak `clipaegis mcp`. |
+| [**`clipaegis`**](https://github.com/byahmadammar/clipaegis) | `1.1.0` | MIT | `clipaegis.exe` (+ `ClipAegis` Start Menu) | `743bf4fe...1e47b61d` | Zero-cloud `DPAPI + AES-256-GCM` clipboard vault, 65-rule Secret Firewall with live Secret Blocked alert & Password-Manager Exclusion Manager, Smart Paste (`Ctrl+Shift+R`), offline WinRT OCR, `<10 ms` armed Panic Wipe, `Alt+V` Quick-Paste HUD, EN/AR RTL GPU GUI, and 0-leak `clipaegis mcp`. |
 | [**`buildreap`**](https://github.com/byahmadammar/buildreap) | `1.1.0` | MIT | `buildreap.exe` (+ `BuildReap` Start Menu) | `79cd3f2e...74ef83bc` | Portable Rust dev-artifact & AI model cache reclaimer with 74 verified rules, Biggest Wins summary, standalone `--html` report, NTFS hardlink accounting, `SHA-256` dry-run plans, TOCTOU locks, junction immunity, EN/AR GPU GUI, TUI, CLI, and `buildreap mcp`. |
 | [**`aegisfiles`**](https://github.com/byahmadammar/aegisfiles) | `1.3.2` | MIT | `aegisfiles` (`current\rustyfiles-launcher.exe` + `AegisFiles` Start Menu) | `b61be409...d6be3ba7` | Crash-hardened, zero-footprint Portable Windows 11 file manager built on MIT-licensed [`gelenmedya/rustyfiles`](https://github.com/gelenmedya/rustyfiles) (GPUI + D3D11) with `~1 ms` Everything IPC + Smart Arabic/RTL search, transactional crash recovery, handle-bound Copy Undo, streaming `SHA-256` verifier, zero-write `--ce-doctor`, and read-only `aegisfiles --ce-mcp`. |
 
@@ -72,7 +72,7 @@ Update a manifest from a freshly sealed local release ZIP (verifies internal `ex
 
 <div dir="rtl" align="right">
 
-يوفر هذا المستودع حزم [Scoop](https://scoop.sh/) الرسمية لأدوات سطح المكتب المحمولة المكتوبة بلغة **Rust** لنظام **Windows** (`ClipAegis` و`BuildReap` و`AegisFiles`) مع تحقق تلقائي من بصمة `SHA-256` وحفظ دائم لبيانات المستخدم داخل مجلد `data\` عند التحديث.
+يوفر هذا المستودع حزم [Scoop](https://scoop.sh/) (مدير حزم سطر الأوامر لنظام Windows) الرسمية لأدوات سطح المكتب المحمولة المكتوبة بلغة **Rust** (`ClipAegis`، و`BuildReap`، و`AegisFiles`) مع تحقق تلقائي من بصمة `SHA-256` وحفظ دائم لبيانات المستخدم داخل مجلد `data\` عند التحديث.
 
 - **إضافة المستودع وتثبيت الأدوات الثلاث بأمرين فقط:**
 
@@ -85,7 +85,7 @@ scoop install clipaegis buildreap aegisfiles
 
 <div dir="rtl" align="right">
 
-- **تحديث جميع الأدوات لاحقاً مع الحفاظ على الإعدادات والمحفظة وسجلات التعافي داخل `data\`:**
+- **تحديث جميع الأدوات لاحقًا مع الحفاظ على الإعدادات والمحفظة وسجلات التعافي داخل `data\`:**
 
 </div>
 
