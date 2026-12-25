@@ -1,0 +1,19 @@
+{
+  "repository": "byahmadammar/scoop-bucket",
+  "description": "Official Scoop bucket for zero-telemetry portable Rust Windows tools by @byahmadammar: ClipAegis, BuildReap, and AegisFiles — with pinned SHA-256 hashes and automated manifest CI.",
+  "homepage": "https://github.com/byahmadammar",
+  "topics": [
+    "scoop",
+    "scoop-bucket",
+    "windows",
+    "windows-11",
+    "rust",
+    "portable",
+    "developer-tools",
+    "security",
+    "clipboard-manager",
+    "file-manager",
+    "disk-cleanup",
+    "mcp"
+  ]
+}
