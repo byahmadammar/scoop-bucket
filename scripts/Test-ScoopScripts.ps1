@@ -879,30 +879,38 @@ try {
     try { & $updater -Package "evil" -Version "1.0.0" -ZipPath $zSymlink -BucketDir $dSymlink -WhatIf | Out-Null } catch { if ($_.Exception.Message -match "0xA000") { $updaterSymlinkBlocked = $true } }
     Assert-Condition -Name "Update-ScoopManifest rejects Unix symlink mode bits (0xA000) in ZIP" -Condition $updaterSymlinkBlocked
 
-    # 12. Update-ScoopManifest.ps1: exact byte-for-byte round-trip on ALL 3 real manifests (incl. [bracket] dir)
+    # 12. Update-ScoopManifest.ps1: exact byte-for-byte round-trip on ALL real manifests (incl. [bracket] dir)
+    Import-Module (Join-Path $scriptRoot "ScoopBucketCommon.psm1") -Force
     $dRt = Join-Path $tmpRoot "t_roundtrip[1]"; New-Item -ItemType Directory -Path $dRt | Out-Null
     $prodBucketDir = Join-Path $repoRoot "bucket"
-    Get-ChildItem -LiteralPath $prodBucketDir -Filter "*.json" | ForEach-Object {
-        Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $dRt $_.Name)
+    $prodManifests = @(Get-ChildItem -LiteralPath $prodBucketDir -Filter "*.json" | Sort-Object Name)
+    Assert-Condition -Name "Production bucket contains all 8 expected manifests" -Condition ($prodManifests.Count -ge 8)
+    foreach ($mf in $prodManifests) {
+        Copy-Item -LiteralPath $mf.FullName -Destination (Join-Path $dRt $mf.Name)
     }
-    $zA = Join-Path $dRt "aegis-[1.3.2].zip"; New-TestZip -ZipPath $zA -Entries @{ "AegisFiles-v1.3.2-Portable/current/rustyfiles-launcher.exe" = "MZ" }
-    $zB = Join-Path $dRt "build-[1.1.0].zip"; New-TestZip -ZipPath $zB -Entries @{ "BuildReap-v1.1.0-Portable/buildreap.exe" = "MZ" }
-    $zC = Join-Path $dRt "clip-[1.1.0].zip";  New-TestZip -ZipPath $zC -Entries @{ "ClipAegis-v1.1.0-Portable/clipaegis.exe" = "MZ" }
-    foreach ($spec in @(
-        @{ pkg="aegisfiles"; ver="1.3.2"; zip=$zA },
-        @{ pkg="buildreap";  ver="1.1.0"; zip=$zB },
-        @{ pkg="clipaegis";  ver="1.1.0"; zip=$zC }
-    )) {
-        $mp = Join-Path $dRt "$($spec.pkg).json"
+    foreach ($mf in $prodManifests) {
+        $pkg = [IO.Path]::GetFileNameWithoutExtension($mf.Name)
+        $mp = Join-Path $dRt $mf.Name
         $orig = [IO.File]::ReadAllText($mp, [Text.UTF8Encoding]::new($false))
-        $mOrig = $orig | ConvertFrom-Json
-        & $updater -Package $spec.pkg -Version $spec.ver -ZipPath $spec.zip -BucketDir $dRt | Out-Null
+        $mOrig = ConvertFrom-ScoopJsonPreserveStrings -JsonText $orig -SourceLabel $mf.Name
+        $ver = [string](Get-ObjProp -Obj $mOrig -Name 'version')
+        $a64Orig = Get-ObjProp -Obj (Get-ObjProp -Obj $mOrig -Name 'architecture') -Name '64bit'
+        $extractDir = if (Test-ObjHasProp -Obj $a64Orig -Name 'extract_dir') { [string](Get-ObjProp -Obj $a64Orig -Name 'extract_dir') } else { "" }
+        $prefix = if ([string]::IsNullOrWhiteSpace($extractDir)) { "" } else { $extractDir.Replace('\', '/').TrimEnd('/') + "/" }
+        $targets = Get-ValidatedBinAndShortcutTargets -Manifest $mOrig
+        $entries = @{}
+        foreach ($rel in $targets) {
+            $entries[($prefix + $rel.Replace('\', '/').TrimStart('/'))] = "MZ"
+        }
+        $zPkg = Join-Path $dRt ("$pkg-[$ver].zip")
+        New-TestZip -ZipPath $zPkg -Entries $entries
+        & $updater -Package $pkg -Version $ver -ZipPath $zPkg -BucketDir $dRt | Out-Null
         $updated = [IO.File]::ReadAllText($mp, [Text.UTF8Encoding]::new($false))
-        $sha = (Get-FileHash -LiteralPath $spec.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-        $expected = $orig.Replace($mOrig.architecture.'64bit'.hash, $sha)
-        Assert-Condition -Name "Update-ScoopManifest byte-exact roundtrip ($($spec.pkg)) with [bracket] paths" -Condition ($updated -ceq $expected)
+        $sha = (Get-FileHash -LiteralPath $zPkg -Algorithm SHA256).Hash.ToLowerInvariant()
+        $expected = $orig.Replace([string](Get-ObjProp -Obj $a64Orig -Name 'hash'), $sha)
+        Assert-Condition -Name "Update-ScoopManifest byte-exact roundtrip ($pkg v$ver) with [bracket] paths" -Condition ($updated -ceq $expected)
         # Re-validate updated manifest against local ZIP!
-        & $validator -BucketDir $dRt -LocalZipMap @{ $spec.pkg = $spec.zip } | Out-Null
+        & $validator -BucketDir $dRt -LocalZipMap @{ $pkg = $zPkg } | Out-Null
     }
 
     # 13. Update-ScoopManifest.ps1: preserves ISO-8601 DateTime strings on PS 7 (no locale corruption!)
